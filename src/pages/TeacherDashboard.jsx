@@ -5,6 +5,7 @@
     getNotifications,
     saveNotifications,
   } from "../data/notifications";
+  const API_URL = "https://college-management-backend-92p0.onrender.com";
   function TeacherDashboard() {
     
     const navigate = useNavigate();
@@ -41,14 +42,14 @@
     fetchStudents();
   }, []);
     useEffect(() => {
-    fetch("http://localhost:5000/leave")
+    fetch(`${API_URL}/leave`)
+
       .then((res) => res.json())
       .then((data) => setLeaveRequests(data));
   }, []);
   const fetchStudents = async () => {
-    const res = await fetch(
-      "http://localhost:5000/students"
-    );
+    const res = await fetch(`${API_URL}/students`);
+
 
     const data = await res.json();
 
@@ -57,32 +58,31 @@
     setStudents(data);
   };
   const updateLeaveStatus = async (leaveId, status) => {
-    const leave = leaveRequests.find(
-      (l) => l._id === leaveId
-    );
+    
 
     const endpoint =
-      status === "Approved"
-        ? `http://localhost:5000/leave/${leaveId}/approve`
-        : `http://localhost:5000/leave/${leaveId}/reject`;
-
+  status === "Approved"
+    ? `${API_URL}/leave/${leaveId}/approve`
+    : `${API_URL}/leave/${leaveId}/reject`;
     await fetch(endpoint, {
       method: "PUT",
     });
 
     // Send notification to student
-    await fetch(
-      `http://localhost:5000/send-notification/${leave.studentId}`,
-      {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: `Your leave request has been ${status} by ${teacherName}`,
-        }),
-      }
-    );
+    const leave = leaveRequests.find(l => l._id === leaveId);
+
+await fetch(
+  `${API_URL}/send-notification/${leave.studentId}`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: `Your leave request has been ${status} by ${teacherName}`,
+    }),
+  }
+);
 
     setLeaveRequests((prev) =>
       prev.map((item) =>
@@ -107,7 +107,7 @@
     const [search, setSearch] = useState("");
     const [submissions, setSubmissions] = useState([]);
     useEffect(() => {
-    fetch("http://localhost:5000/assignment-submission")
+    fetch(`${API_URL}/assignment-submission`)
       .then((res) => res.json())
       .then((data) => setSubmissions(data));
   }, []);
@@ -147,7 +147,7 @@
   const filteredStudents = students.filter(
     (student) =>
       student.course === teacherCourse &&
-      teacherSemesters.includes(student.semester) &&
+      teacherSemesters.includes(String(student.semester)) &&
       student.subjects?.some((sub) =>
         teacherSubjects.includes(sub)
       ) &&
@@ -167,9 +167,9 @@
     leaveId,
     status
   ) => {
-    await fetch(
-      `http://localhost:5000/leave/${leaveId}`,
-      {
+    await fetch(`${API_URL}/leave/${leaveId}`, {
+
+      
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -186,7 +186,7 @@
   status
 ) => {
   await fetch(
-    `http://localhost:5000/assignment-submission/${submissionId}`,
+    `${API_URL}/assignment-submission/${submissionId}`,
     {
       method: "PUT",
       headers: {
@@ -198,17 +198,17 @@
 
   // SEND NOTIFICATION TO STUDENT
   await fetch(
-    `http://localhost:5000/send-notification/${studentId}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        message: `Your assignment has been ${status}`,
-      }),
-    }
-  );
+  `${API_URL}/send-notification/${studentId}`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: `Your assignment has been ${status}`,
+    }),
+  }
+);
 
   setSubmissions((prev) =>
     prev.map((s) =>
@@ -563,7 +563,8 @@ const teacherStudents = students.filter(
   assignedStudents: selectedStudents,
 };
 
-      await fetch("http://localhost:5000/assignments", {
+      await fetch(`${API_URL}/assignments`
+, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -676,7 +677,7 @@ setSelectedStudents([]);
 
       for (const student of filteredStudents) {
         await fetch(
-          `http://localhost:5000/send-notification/${student._id}`,
+          `${API_URL}/send-notification/${student._id}`,
           {
             method: "PUT",
             headers: {
@@ -738,7 +739,7 @@ setSelectedStudents([]);
               const status = e.target.value;
 
               await fetch(
-                `http://localhost:5000/students/${student._id}`,
+                `${API_URL}/students/${student._id}`,
                 {
                   method: "PUT",
                   headers: {
@@ -880,7 +881,7 @@ setSelectedStudents([]);
     }}
     onClick={async () => {
       await fetch(
-        "http://localhost:5000/leave/clear",
+        `${API_URL}/leave/clear`,
         {
           method: "DELETE",
         }
@@ -1037,7 +1038,7 @@ setSelectedStudents([]);
               <button
   onClick={async () => {
     await fetch(
-      `http://localhost:5000/students/${student._id}`,
+      `${API_URL}/students/${student._id}`,
       {
         method: "PUT",
         headers: {

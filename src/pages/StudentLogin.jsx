@@ -1,13 +1,13 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+const API_URL = "https://college-management-backend-92p0.onrender.com";
 function StudentLogin() {
   const [rollNo, setRollNo] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const handleLogin = async () => {
-  const res = await fetch("http://localhost:5000/students");
+  const res = await fetch(`${API_URL}/students`);
   const students = await res.json();
 
   const student = students.find(

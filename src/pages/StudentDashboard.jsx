@@ -12,6 +12,7 @@ import {
   getNotifications,
   saveNotifications,
 } from "../data/notifications";
+const API_URL = "https://college-management-backend-92p0.onrender.com";
 
 function StudentDashboard() {
   const [page, setPage] = useState("dashboard");
@@ -57,13 +58,17 @@ const calendarEvents =
   });
   
   useEffect(() => {
-  fetch("http://localhost:5000/students")
+  fetch("https://college-management-backend-92p0.onrender.com/students")
     .then((res) => res.json())
     .then((data) => {
-      const loggedInRollNo =
+      
+
+const loggedInRollNo =
   localStorage.getItem("studentRollNo");
 
-const currentStudent = data[0];
+const currentStudent = data.find(
+  (s) => String(s.rollNo) === String(loggedInRollNo)
+);
 console.log(currentStudent);
 
       if (currentStudent) {
@@ -80,7 +85,7 @@ console.log("Count:", currentStudent.notifications?.length);
 }, []);
 useEffect(() => {
   const fetchStudent = async () => {
-    const res = await fetch("http://localhost:5000/students");
+    const res = await fetch("https://college-management-backend-92p0.onrender.com/students");
     const data = await res.json();
 
     const loggedInRollNo =
@@ -89,6 +94,8 @@ useEffect(() => {
 const currentStudent = data.find(
   (s) => s.rollNo === loggedInRollNo
 );
+console.log("Roll No from localStorage:", loggedInRollNo);
+console.log("Found Student:", currentStudent);
     console.log("STUDENT:", currentStudent);
 console.log("FOUND STUDENT:", currentStudent);
 console.log("NOTIFICATIONS:", currentStudent?.notifications);
@@ -123,12 +130,12 @@ fetchStudent();
   return () => clearInterval(interval);
 }, []);
 useEffect(() => {
-  fetch("http://localhost:5000/calendar")
+  fetch("https://college-management-backend-92p0.onrender.com/calendar")
     .then((res) => res.json())
     .then((data) => setEvents(data));
 }, []);
 useEffect(() => {
-  fetch("http://localhost:5000/teachers")
+  fetch("https://college-management-backend-92p0.onrender.com/teachers")
     .then((res) => res.json())
     .then((data) => setTeachers(data));
 }, []);
@@ -148,7 +155,7 @@ student?.subjects?.forEach((subject) => {
   }
 });
 useEffect(() => {
-  fetch("http://localhost:5000/assignments")
+  fetch(`${API_URL}/assignments`)
     .then((res) => res.json())
     .then((data) => {
       const filtered = data.filter(
@@ -184,6 +191,8 @@ const cardStyle = {
 };
 console.log("Unread:", unreadCount);
 console.log("Notifications:", student.notifications);
+console.log("Student in render:", student);
+console.log("Notifications:", student?.notifications);
 
   return (
     <div
@@ -668,7 +677,7 @@ console.log("Notifications:", student.notifications);
         <button
   onClick={async () => {
     await fetch(
-      "http://localhost:5000/assignment-submission",
+      "/assignment-submission",
       {
         method: "POST",
         headers: {
@@ -765,9 +774,7 @@ console.log("Notifications:", student.notifications);
 
     <button
       onClick={async () => {
-        await fetch(
-          `http://localhost:5000/clear-notifications/${student._id}`,
-          { method: "PUT" }
+        await fetch(`${API_URL}/clear-notifications/${student._id}`, {method: "PUT" }
         );
 
         setStudent({
@@ -1059,9 +1066,7 @@ console.log("Notifications:", student.notifications);
                 return;
               }
 
-              await fetch(
-  `http://localhost:5000/student/${student._id}/payment`,
-  {
+              await fetch(`${API_URL}/student/${student._id}/payment`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -1301,7 +1306,7 @@ alert("Payment request sent to admin!");
       return;
     }
 
-    await fetch("http://localhost:5000/leave", {
+    await fetch(`${API_URL}/leave`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -3,14 +3,14 @@ import { useRef, useState, useEffect } from "react";
 import { toPng } from "html-to-image";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-
+const API_URL = "https://college-management-backend-92p0.onrender.com";
 function StudentProfile() {
   const { id } = useParams();
 
   const [student, setStudent] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/students/${id}`)
+    fetch(`${API_URL}/students/${id}`)
       .then((res) => res.json())
       .then((data) => setStudent(data));
   }, [id]);

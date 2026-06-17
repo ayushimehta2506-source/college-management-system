@@ -1,12 +1,12 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-
+const API_URL = "https://college-management-backend-92p0.onrender.com";
 function TeacherProfile() {
   const { id } = useParams();
   const [teacher, setTeacher] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/teachers/${id}`)
+    fetch(`${API_URL}/teachers/${id}`)
       .then((res) => res.json())
       .then((data) => setTeacher(data))
       .catch((err) => console.error(err));

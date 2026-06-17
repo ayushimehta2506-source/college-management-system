@@ -1,5 +1,6 @@
 import "./../styles/Students.css";
 import { useEffect, useState } from "react";
+const API_URL = "https://college-management-backend-92p0.onrender.com";
 function Students() {
   console.log("Students page loaded");
 function Students() {
@@ -9,7 +10,7 @@ function Students() {
   const [students, setStudents] = useState([]);
   const fetchStudents = async () => {
   try {
-    const res = await fetch("http://localhost:5000/students");
+    const res = await fetch(`${API_URL}/students`);
     const data = await res.json();
 
     console.log("Students from API:", data);

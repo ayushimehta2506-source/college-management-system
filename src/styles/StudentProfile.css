@@ -1,0 +1,201 @@
+.student-profile-container{
+  min-height:100vh;
+  background:#f1f5f9;
+  padding:40px;
+}
+
+.profile-layout{
+  display:flex;
+  gap:40px;
+  align-items:flex-start;
+}
+
+.download-btn{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+.modern-id-card{
+  width:350px;
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.id-header{
+  background:linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+  color:white;
+  padding:20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.college-logo{
+  width:60px;
+}
+
+.id-body{
+  text-align:center;
+  padding:25px;
+}
+
+.student-photo{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  border:5px solid #2563eb;
+}
+
+.course-tag{
+  background:#dbeafe;
+  color:#2563eb;
+  padding:8px 15px;
+  border-radius:20px;
+}
+
+.id-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.id-info div{
+  background:#f8fafc;
+  padding:10px;
+  border-radius:10px;
+}
+
+.id-footer{
+  background:#f1f5f9;
+  text-align:center;
+  padding:20px;
+}
+
+.fake-qr{
+  width:80px;
+  height:80px;
+  border:2px solid black;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:15px;
+}
+
+.student-details-panel{
+  flex:1;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.info-box{
+  background:#f8fafc;
+  padding:15px;
+  border-radius:12px;
+}
+
+.marks-section{
+  margin-top:30px;
+}
+
+.marks-section table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.marks-section th,
+.marks-section td{
+  border:1px solid #ddd;
+  padding:12px;
+}
+.report-btn{
+  background:#10b981;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-left:10px;
+}
+.assignments-card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.assignment-item{
+  background:#f8fafc;
+  padding:15px;
+  border-radius:10px;
+}
+
+.pending{
+  color:red;
+  font-weight:bold;
+}
+.attendance-card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.student-profile-container {
+  background: #f1f5f9;
+  min-height: 100vh;
+  padding: 20px;
+}
+.modern-id-card {
+  color: #1e293b;
+}
+.modern-id-card {
+  color: #111827;
+}
+
+.modern-id-card p,
+.modern-id-card h2,
+.modern-id-card h3,
+.modern-id-card strong,
+.modern-id-card span {
+  color: #111827;
+}
+.id-body h2,
+.id-body p,
+.id-info p,
+.id-info strong,
+.id-footer p {
+  color: #111827 !important;
+}
+.id-info div{
+  background:#f8fafc;
+  color:#111827;
+}

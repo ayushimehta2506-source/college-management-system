@@ -1,0 +1,476 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Poppins,sans-serif;
+}
+
+.home{
+  min-height:100vh;
+  overflow:hidden;
+  position:relative;
+  background:
+  linear-gradient(
+    135deg,
+    #020617,
+    #0f172a,
+    #312e81
+  );
+  color:white;
+}
+
+/* Navbar */
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  position:relative;
+  z-index:10;
+}
+
+.login-btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.clock{
+  font-size:18px;
+  color:#60a5fa;
+}
+
+/* Hero */
+
+.hero{
+  min-height:75vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:50px 70px;
+  position:relative;
+  z-index:10;
+}
+
+.left{
+  width:50%;
+}
+
+.left h1{
+  font-size:65px;
+  line-height:1.2;
+}
+
+.left span{
+  color:#60a5fa;
+}
+
+.left p{
+  margin-top:20px;
+  font-size:22px;
+  color:#cbd5e1;
+}
+
+.start-btn{
+  margin-top:30px;
+  padding:18px 40px;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  color:white;
+  font-size:18px;
+  background:
+  linear-gradient(
+    135deg,
+    #3b82f6,
+    #8b5cf6
+  );
+}
+
+.start-btn:hover{
+  transform:scale(1.05);
+}
+
+.right{
+  width:45%;
+}
+
+.right img{
+  width:100%;
+  border-radius:25px;
+  animation:float 4s infinite ease-in-out;
+  box-shadow:0 0 40px rgba(255,255,255,.2);
+}
+
+/* Cards */
+
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  padding-bottom:50px;
+}
+
+.glass-card{
+  width:220px;
+  padding:30px;
+  text-align:center;
+  border-radius:20px;
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+  transition:.4s;
+}
+
+.glass-card:hover{
+  transform:translateY(-10px);
+}
+
+.glass-card h2{
+  color:#60a5fa;
+  font-size:40px;
+}
+
+/* Stars */
+
+.star{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+
+.s1{top:10%;left:15%;}
+.s2{top:25%;left:80%;}
+.s3{top:40%;left:30%;}
+.s4{top:20%;left:55%;}
+.s5{top:12%;left:70%;}
+
+/* Clouds */
+
+.cloud{
+  position:absolute;
+  background:white;
+  width:180px;
+  height:60px;
+  border-radius:100px;
+  opacity:.5;
+  pointer-events:none;
+}
+
+.cloud::before{
+  content:"";
+  position:absolute;
+  width:80px;
+  height:80px;
+  background:white;
+  border-radius:50%;
+  top:-35px;
+  left:20px;
+}
+
+.cloud::after{
+  content:"";
+  position:absolute;
+  width:90px;
+  height:90px;
+  background:white;
+  border-radius:50%;
+  top:-40px;
+  right:20px;
+}
+
+.cloud1{
+  top:100px;
+  left:-250px;
+  animation:cloudMove 25s linear infinite;
+}
+
+.cloud2{
+  top:220px;
+  left:-300px;
+  animation:cloudMove 35s linear infinite;
+}
+
+.cloud3{
+  top:340px;
+  left:-350px;
+  animation:cloudMove 30s linear infinite;
+}
+
+/* Rocket */
+
+.rocket{
+  position:absolute;
+  font-size:50px;
+  bottom:50px;
+  left:-100px;
+  animation:rocketFly 15s linear infinite;
+}
+
+/* Earth */
+
+.earth{
+  position:absolute;
+  right:40px;
+  bottom:40px;
+  font-size:70px;
+  animation:spin 10s linear infinite;
+}
+
+/* AI Badge */
+
+.ai-badge{
+  position:absolute;
+  top:100px;
+  right:30px;
+  background:#3b82f6;
+  padding:10px 20px;
+  border-radius:30px;
+  z-index:10;
+}
+
+/* Glow */
+
+.circle{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(120px);
+}
+
+.c1{
+  width:300px;
+  height:300px;
+  background:#3b82f6;
+  top:-100px;
+  left:-100px;
+}
+
+.c2{
+  width:250px;
+  height:250px;
+  background:#8b5cf6;
+  right:-80px;
+  bottom:0;
+}
+
+/* Animations */
+
+@keyframes float{
+  50%{
+    transform:translateY(-20px);
+  }
+}
+
+@keyframes blink{
+  50%{
+    opacity:.2;
+  }
+}
+
+@keyframes spin{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes rocketFly{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(1700px);
+  }
+}
+
+@keyframes cloudMove{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(1900px);
+  }
+}
+.home{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Flying Caps */
+
+.cap{
+  position:absolute;
+  font-size:50px;
+  z-index:100;
+}
+
+.cap1{
+  left:10%;
+  bottom:-100px;
+  animation:fly 8s linear infinite;
+}
+
+.cap2{
+  left:50%;
+  bottom:-150px;
+  animation:fly 10s linear infinite;
+}
+
+.cap3{
+  left:80%;
+  bottom:-120px;
+  animation:fly 12s linear infinite;
+}
+
+@keyframes fly{
+  from{
+    transform:translateY(0) rotate(0deg);
+  }
+
+  to{
+    transform:translateY(-1300px) rotate(360deg);
+  }
+}
+
+/* Rocket */
+
+.rocket{
+  position:absolute;
+  right:-100px;
+  bottom:80px;
+  font-size:80px;
+  z-index:100;
+
+  animation:rocketFly 8s linear infinite;
+}
+
+@keyframes rocketFly{
+  from{
+    transform:
+      translate(0,0)
+      rotate(-25deg);
+  }
+
+  to{
+    transform:
+      translate(-1800px,-900px)
+      rotate(-25deg);
+  }
+}
+.tag{
+  display:inline-block;
+  padding:10px 18px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  margin-bottom:20px;
+}
+
+.left h1{
+  font-size:70px;
+  line-height:1.1;
+}
+
+.left span{
+  color:#60a5fa;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:15px;
+  margin-top:30px;
+}
+
+.demo-btn{
+  padding:18px 35px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:black;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.campus-card img{
+  width:100%;
+  border-radius:25px;
+}
+
+.floating-card{
+  position:absolute;
+  padding:15px 20px;
+  border-radius:15px;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.2);
+  animation:floatCard 4s infinite ease-in-out;
+}
+
+.card1{
+  top:10%;
+  right:5%;
+}
+
+.card2{
+  top:45%;
+  right:-5%;
+}
+
+.card3{
+  bottom:10%;
+  left:-5%;
+}
+
+@keyframes floatCard{
+  50%{
+    transform:translateY(-15px);
+  }
+}
+.rocket{
+  position:absolute;
+  left:-100px;
+  top:70%;
+  font-size:60px;
+  z-index:5;
+
+  animation:rocketFly 12s linear infinite;
+}
+
+@keyframes rocketFly{
+  0%{
+    left:-120px;
+    top:75%;
+    transform:rotate(-20deg);
+  }
+
+  25%{
+    top:60%;
+  }
+
+  50%{
+    top:40%;
+  }
+
+  75%{
+    top:20%;
+  }
+
+  100%{
+    left:110%;
+    top:-10%;
+    transform:rotate(15deg);
+  }
+}

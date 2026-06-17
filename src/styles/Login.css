@@ -1,0 +1,296 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.login-container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#020617,#0f172a,#312e81);
+  position:relative;
+}
+
+/* LOGIN CARD */
+
+.login-box{
+  width:420px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  border-radius:25px;
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  z-index:10;
+}
+
+.login-logo{
+  font-size:60px;
+  text-align:center;
+}
+
+.login-box h2{
+  color:white;
+  text-align:center;
+}
+
+.login-box input,
+.login-box select{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  outline:none;
+  background:rgba(255,255,255,0.12);
+  color:white;
+}
+
+.login-box input::placeholder{
+  color:#cbd5e1;
+}
+
+.login-box button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#4f46e5;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.login-box button:hover{
+  background:#4338ca;
+}
+
+/* NEED HELP */
+
+.assistant{
+  width:100%;
+  padding:14px;
+  margin-top:5px;
+  text-align:center;
+  background:linear-gradient(135deg,#06b6d4,#4f46e5);
+  color:white;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* CHAT */
+
+.chat-box{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:350px;
+  height:500px;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  display:flex;
+  flex-direction:column;
+  z-index:9999;
+}
+
+.chat-header{
+  background:#4f46e5;
+  color:white;
+  padding:15px;
+  font-weight:bold;
+}
+
+.chat-body{
+  flex:1;
+  overflow-y:auto;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#f8fafc;
+}
+
+.ai-msg{
+  background:#e2e8f0;
+  color:black;
+  padding:10px;
+  border-radius:12px;
+  max-width:80%;
+}
+
+.user-msg{
+  background:#4f46e5;
+  color:white;
+  padding:10px;
+  border-radius:12px;
+  max-width:80%;
+  margin-left:auto;
+}
+
+.chat-input{
+  display:flex;
+  gap:10px;
+  padding:10px;
+  background:white;
+  border-top:1px solid #ddd;
+}
+
+.chat-input input{
+  flex:1;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  background:white;
+  color:black !important;
+  font-size:15px;
+}
+
+.chat-input input::placeholder{
+  color:gray;
+}
+
+.chat-input button{
+  width:70px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:white;
+  cursor:pointer;
+}
+.icon{
+  position:absolute;
+  font-size:40px;
+  z-index:1;
+}
+
+.i1{
+  left:10%;
+  top:80%;
+  animation:flyUp 10s linear infinite;
+}
+
+.i2{
+  left:30%;
+  top:90%;
+  animation:flyUp 12s linear infinite;
+}
+
+.i3{
+  left:60%;
+  top:85%;
+  animation:flyUp 11s linear infinite;
+}
+
+.i4{
+  left:85%;
+  top:95%;
+  animation:flyUp 9s linear infinite;
+}
+
+@keyframes flyUp{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+.chat-header{
+  background:#4f46e5;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.close-chat{
+  width:35px !important;
+  height:35px !important;
+  border:none;
+  border-radius:50%;
+  background:white;
+  color:#4f46e5;
+  cursor:pointer;
+  font-weight:bold;
+}
+.login-box{
+  position:relative;
+  z-index:999;
+}
+
+.assistant{
+  position:relative;
+  z-index:999;
+}
+
+.chat-box{
+  z-index:9999;
+}
+select{
+  appearance:auto !important;
+  background:#cbd5e1 !important;
+  color:black !important;
+  z-index:1000;
+  position:relative;
+}
+
+option{
+  color:black !important;
+  background:white !important;
+}
+.login-container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle,#60a5fa 2px,transparent 2px),
+    radial-gradient(circle,#8b5cf6 2px,transparent 2px),
+    radial-gradient(circle,#06b6d4 2px,transparent 2px);
+  background-size:120px 120px;
+  animation:particles 20s linear infinite;
+  opacity:.4;
+}
+
+@keyframes particles{
+  from{
+    transform:translateY(0);
+  }
+  to{
+    transform:translateY(-200px);
+  }
+}
+.login-container{
+  background:
+  linear-gradient(
+    135deg,
+    #020617,
+    #0f172a,
+    #312e81
+  );
+}
+
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation:moveStars 30s linear infinite;
+}
+
+@keyframes moveStars{
+  from{
+    background-position:0 0;
+  }
+  to{
+    background-position:0 1000px;
+  }
+}

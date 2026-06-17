@@ -1,19 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
-import {
-  getNotifications,
-  saveNotifications,
-} from "../data/notifications";
 import "./../styles/Dashboard.css";
-import {
-  FaTachometerAlt,
-  FaUserGraduate,
-  FaClipboardCheck,
-  FaBook,
-  FaCalendarAlt,
-  FaMoneyBillWave,
-} from "react-icons/fa";
 import {
   BarChart,
   Bar,
@@ -31,7 +19,7 @@ function Dashboard() {
 
 const fetchStudents = async () => {
   try {
-    const res = await fetch("http://localhost:5000/students");
+    const res = await fetch("https://college-management-backend-92p0.onrender.com/students");
     const data = await res.json();
 
     console.log("MongoDB Students:", data);
@@ -64,7 +52,7 @@ const [teachers, setTeachers] = useState([]);
 const [teacherName, setTeacherName] = useState("");
 const [subject, setSubject] = useState("");
 const fetchTeachers = async () => {
-  const res = await fetch("http://localhost:5000/teachers");
+  const res = await fetch("https://college-management-backend-92p0.onrender.com/teachers");
   const data = await res.json();
   setTeachers(data);
 };
@@ -88,7 +76,7 @@ const addStudent = async () => {
 
   if (editId) {
     // UPDATE
-    await fetch(`http://localhost:5000/students/${editId}`, {
+    await fetch(`https://college-management-backend-92p0.onrender.com/students/${editId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -108,7 +96,7 @@ const addStudent = async () => {
     setEditId(null);
   } else {
     // ADD NEW STUDENT
-    await fetch("http://localhost:5000/students", {
+    await fetch("https://college-management-backend-92p0.onrender.com/students", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -140,7 +128,7 @@ setImage("");
   // DELETE
   // DELETE
 const deleteStudent = async (id) => {
-  await fetch(`http://localhost:5000/students/${id}`, {
+  await fetch(`https://college-management-backend-92p0.onrender.com/students/${id}`, {
     method: "DELETE",
   });
 
@@ -154,11 +142,7 @@ const chartData = [
   { month: "May", students: 400 },
 ];
 console.log("Current students state:", students);
-useEffect(() => {
-  fetch("http://localhost:5000/students")
-    .then((res) => res.json())
-    .then((data) => setStudents(data));
-}, []);
+
   return (
     <div className="dashboard">
       {/* SIDEBAR */}
@@ -303,9 +287,9 @@ useEffect(() => {
         <h2>
           ₹
           {students.reduce(
-            (sum, s) => sum + (s.paid || 0),
-            0
-          )}
+  (sum, s) => sum + (s.paid || 0),
+  0
+)}
         </h2>
         <p>Fees Collected</p>
       </div>
@@ -324,9 +308,9 @@ useEffect(() => {
         <h2>
           ₹
           {students.reduce(
-            (sum, s) => sum + (s.pending || 0),
-            0
-          )}
+  (sum, s) => sum + (s.pending || 0),
+  0
+)}
         </h2>
         <p>Pending Fees</p>
       </div>
@@ -526,7 +510,7 @@ useEffect(() => {
   const status = e.target.value;
 
   const response = await fetch(
-    `http://localhost:5000/students/${student._id}`,
+    `https://college-management-backend-92p0.onrender.com/students/${student._id}`,
     {
       method: "PUT",
       headers: {
@@ -605,9 +589,9 @@ useEffect(() => {
     <h3>
       ₹
       {students.reduce(
-        (sum, s) => sum + (s.total),
-        0
-      )}
+  (sum, s) => sum + (s.total || 0),
+  0
+)}
     </h3>
     <p>Total Fees</p>
   </div>
@@ -764,12 +748,11 @@ useEffect(() => {
   )}
 </td>
 <td>
-  <td>
   {student.feePayments?.length > 0 && (
     <button
   onClick={async () => {
   await fetch(
-    `http://localhost:5000/student/${student._id}/approve-payment`,
+    `https://college-management-backend-92p0.onrender.com/student/${student._id}/approve-payment`,
     {
       method: "PUT",
     }
@@ -792,7 +775,7 @@ useEffect(() => {
 </button>
   )}
 </td>
-</td>
+
             </tr>
             
           ))}
@@ -822,17 +805,17 @@ useEffect(() => {
 
     for (const student of students) {
       await fetch(
-        `http://localhost:5000/send-notification/${student._id}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: notificationText,
-          }),
-        }
-      );
+  `https://college-management-backend-92p0.onrender.com/send-notification/${student._id}`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: notificationText,
+    }),
+  }
+);
     }
 
     alert("Notification Sent!");
@@ -867,7 +850,7 @@ useEffect(() => {
           document.getElementById("eventTitle").value;
 
         await fetch(
-          "http://localhost:5000/calendar",
+          "https://college-management-backend-92p0.onrender.com/calendar",
           {
             method: "POST",
             headers: {
@@ -905,7 +888,7 @@ useEffect(() => {
 
     <button
       onClick={async () => {
-        await fetch("http://localhost:5000/teachers", {
+        await fetch("https://college-management-backend-92p0.onrender.com/teachers", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -20,7 +20,7 @@ function Login() {
   ]);
 
   const BASE_URL =
-    "https://college-management-backend-xd63.onrender.com";
+    "https://college-management-backend-92p0.onrender.com";
 
   const sendMessage = () => {
     if (!input.trim()) return;
